@@ -1,0 +1,370 @@
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google" value="notranslate">
+  <title>競賽練習平台</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/blockly@9.3.3/blockly_compressed.js"></script>
+  <script src="https://unpkg.com/blockly@9.3.3/blocks_compressed.js"></script>
+  <script src="https://unpkg.com/blockly@9.3.3/javascript_compressed.js"></script>
+  <script src="https://unpkg.com/blockly@9.3.3/python_compressed.js"></script>
+  <script src="https://unpkg.com/blockly@9.3.3/php_compressed.js"></script>
+  <script src="https://unpkg.com/blockly@9.3.3/lua_compressed.js"></script>
+  <script src="https://unpkg.com/blockly@9.3.3/dart_compressed.js"></script>
+</head>
+<body>
+  <span id="title" style="display: none;"></span>
+
+  <table width="100%" height="100%" style="table-layout: fixed;">
+    <tr>
+      <!-- 左側 70%：Blockly 編輯器區 -->
+      <td width="70%" height="100%" valign="top">
+        <table width="100%" height="100%">
+          <tr>
+            <td>
+              <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 4px 0;">
+               <button id="openFileButton" title="開啟積木檔案" style="height: 28px; padding: 0 8px; cursor: pointer;">開啟檔案</button>
+                <button id="saveFileButton" title="儲存積木檔案" style="height: 28px; padding: 0 8px; cursor: pointer;">儲存積木檔案</button>
+                <button id="addTestCaseBtn" title="管理自訂測資" style="height: 28px; padding: 0 8px; cursor: pointer;">➕ 新增輸入與輸出</button>
+                <button id="runCustomTestsBtn" title="執行所有自訂測資" style="height: 28px; padding: 0 8px; cursor: pointer;">🧪 測試自訂輸入輸出</button>
+                <input type="file" id="fileInput" accept=".m5" style="display: none;">
+              </div>
+            </td>
+            <td class="farSide" style="white-space: nowrap;">
+              <select id="languageMenu"></select>
+              <a class="privacyLink" href="https://policies.google.com/privacy">Privacy</a>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2">
+              <table width="100%">
+                <tr id="tabRow" height="1em">
+                  <td id="tab_blocks" class="tabon">...</td>
+                  <td class="tabmin tab_collapse">&nbsp;</td>
+                  <td id="tab_javascript" class="taboff tab_collapse">JavaScript</td>
+                  <td class="tabmin tab_collapse">&nbsp;</td>
+                  <td id="tab_python" class="taboff tab_collapse">Python</td>
+                  <td class="tabmin tab_collapse">&nbsp;</td>
+                  <td id="tab_xml" class="taboff tab_collapse">XML</td>
+                  <!-- 隱藏用不到的分頁，保留 DOM 避免 code.js 報錯 -->
+                  <td id="tab_php" class="taboff" style="display: none;">PHP</td>
+                  <td id="tab_lua" class="taboff" style="display: none;">Lua</td>
+                  <td id="tab_dart" class="taboff" style="display: none;">Dart</td>
+                  <td id="tab_json" class="taboff" style="display: none;">JSON</td>
+                  <td id="tab_code" class="taboff" style="display: none;">
+                    <select id="code_menu"></select>
+                  </td>
+                  <td class="tabmax">
+                    <button id="trashButton" class="notext" title="...">
+                      <img src='../../media/1x1.gif' class="trash icon21">
+                    </button>
+                    <button id="linkButton" class="notext" title="..." style="display: none;">
+                      <img src='../../media/1x1.gif' class="link icon21">
+                    </button>
+                    <button id="runButton" class="notext primary" title="...">
+                      <img src='../../media/1x1.gif' class="run icon21">
+                    </button>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td height="99%" colspan="2" id="content_area"></td>
+          </tr>
+        </table>
+      </td>
+
+      <!-- 右側 30%：題目描述區（由 code.js 根據 ?value=1~9 動態填入） -->
+      <td width="30%" height="100%" valign="top" style="border-left: 2px solid #ccc; background: #fff;">
+        <div id="problem_panel" style="height: 100vh; overflow-y: auto; padding: 16px 20px; box-sizing: border-box; font-family: sans-serif; line-height: 1.6; color: #222;">
+        </div>
+      </td>
+    </tr>
+  </table>
+
+  <div id="content_blocks" class="content"></div>
+  <pre id="content_javascript" class="content prettyprint lang-js"></pre>
+  <pre id="content_python" class="content prettyprint lang-py"></pre>
+  <pre id="content_php" class="content prettyprint lang-php"></pre>
+  <pre id="content_lua" class="content prettyprint lang-lua"></pre>
+  <pre id="content_dart" class="content prettyprint lang-dart"></pre>
+  <textarea id="content_xml" class="content" wrap="off"></textarea>
+  <textarea id="content_json" class="content" wrap="off"></textarea>
+
+  <xml xmlns="https://developers.google.com/blockly/xml" id="toolbox" style="display: none">
+    <category name="專用" colour="#e51c23">
+      <block type="scratch_ask"></block>
+      <block type="scratch_answer"></block>
+      <block type="scratch_say"></block>
+    </category>
+    <category name="%{BKY_CATLOGIC}" colour="%{BKY_LOGIC_HUE}">
+      <block type="controls_if"></block>
+      <block type="logic_compare"></block>
+      <block type="logic_operation"></block>
+      <block type="logic_negate"></block>
+      <block type="logic_boolean"></block>
+      <block type="logic_null"></block>
+      <block type="logic_ternary"></block>
+    </category>
+    <category name="%{BKY_CATLOOPS}" colour="%{BKY_LOOPS_HUE}">
+      <block type="controls_repeat_ext">
+        <value name="TIMES">
+          <shadow type="math_number">
+            <field name="NUM">10</field>
+          </shadow>
+        </value>
+      </block>
+      <block type="controls_whileUntil"></block>
+      <block type="controls_for">
+        <value name="FROM">
+          <shadow type="math_number">
+            <field name="NUM">1</field>
+          </shadow>
+        </value>
+        <value name="TO">
+          <shadow type="math_number">
+            <field name="NUM">10</field>
+          </shadow>
+        </value>
+        <value name="BY">
+          <shadow type="math_number">
+            <field name="NUM">1</field>
+          </shadow>
+        </value>
+      </block>
+      <block type="controls_forEach"></block>
+      <block type="controls_flow_statements"></block>
+    </category>
+    <category name="數學" colour="%{BKY_MATH_HUE}">
+      <block type="math_number">
+        <field name="NUM">123</field>
+      </block>
+      <block type="math_arithmetic">
+        <value name="A">
+          <shadow type="math_number">
+            <field name="NUM">1</field>
+          </shadow>
+        </value>
+        <value name="B">
+          <shadow type="math_number">
+            <field name="NUM">1</field>
+          </shadow>
+        </value>
+      </block>
+      <block type="math_single">
+        <value name="NUM">
+          <shadow type="math_number">
+            <field name="NUM">9</field>
+          </shadow>
+        </value>
+      </block>
+      <block type="math_trig">
+        <value name="NUM">
+          <shadow type="math_number">
+            <field name="NUM">45</field>
+          </shadow>
+        </value>
+      </block>
+      <block type="math_constant"></block>
+      <block type="math_number_property">
+        <value name="NUMBER_TO_CHECK">
+          <shadow type="math_number">
+            <field name="NUM">0</field>
+          </shadow>
+        </value>
+      </block>
+      <block type="math_round">
+        <value name="NUM">
+          <shadow type="math_number">
+            <field name="NUM">3.1</field>
+          </shadow>
+        </value>
+      </block>
+      <block type="math_on_list"></block>
+      <block type="math_modulo">
+        <value name="DIVIDEND">
+          <shadow type="math_number">
+            <field name="NUM">64</field>
+          </shadow>
+        </value>
+        <value name="DIVISOR">
+          <shadow type="math_number">
+            <field name="NUM">10</field>
+          </shadow>
+        </value>
+      </block>
+      <block type="math_constrain">
+        <value name="VALUE">
+          <shadow type="math_number">
+            <field name="NUM">50</field>
+          </shadow>
+        </value>
+        <value name="LOW">
+          <shadow type="math_number">
+            <field name="NUM">1</field>
+          </shadow>
+        </value>
+        <value name="HIGH">
+          <shadow type="math_number">
+            <field name="NUM">100</field>
+          </shadow>
+        </value>
+      </block>
+      <block type="math_random_int">
+        <value name="FROM">
+          <shadow type="math_number">
+            <field name="NUM">1</field>
+          </shadow>
+        </value>
+        <value name="TO">
+          <shadow type="math_number">
+            <field name="NUM">100</field>
+          </shadow>
+        </value>
+      </block>
+      <block type="math_random_float"></block>
+      <block type="math_atan2">
+        <value name="X">
+          <shadow type="math_number">
+            <field name="NUM">1</field>
+          </shadow>
+        </value>
+        <value name="Y">
+          <shadow type="math_number">
+            <field name="NUM">1</field>
+          </shadow>
+        </value>
+      </block>
+    </category>
+    <category name="%{BKY_CATTEXT}" colour="%{BKY_TEXTS_HUE}">
+      <block type="text"></block>
+      <block type="text_join"></block>
+      <block type="text_append">
+        <value name="TEXT">
+          <shadow type="text"></shadow>
+        </value>
+      </block>
+      <block type="text_length">
+        <value name="VALUE">
+          <shadow type="text">
+            <field name="TEXT">abc</field>
+          </shadow>
+        </value>
+      </block>
+      <block type="text_isEmpty">
+        <value name="VALUE">
+          <shadow type="text">
+            <field name="TEXT"></field>
+          </shadow>
+        </value>
+      </block>
+      <block type="text_indexOf">
+        <value name="VALUE">
+          <shadow type="text">
+            <field name="TEXT">hello world</field>
+          </shadow>
+        </value>
+        <value name="FIND">
+          <shadow type="text">
+            <field name="TEXT">word</field>
+          </shadow>
+        </value>
+      </block>
+      <block type="text_charAt">
+        <value name="VALUE">
+          <shadow type="text">
+            <field name="TEXT">abc</field>
+          </shadow>
+        </value>
+      </block>
+      <block type="text_getSubstring">
+        <value name="STRING">
+          <shadow type="text">
+            <field name="TEXT">abc</field>
+          </shadow>
+        </value>
+      </block>
+      <block type="text_changeCase">
+        <value name="TEXT">
+          <shadow type="text">
+            <field name="TEXT">abc</field>
+          </shadow>
+        </value>
+      </block>
+      <block type="text_trim">
+        <value name="TEXT">
+          <shadow type="text">
+            <field name="TEXT">abc</field>
+          </shadow>
+        </value>
+      </block>
+      <block type="text_print">
+        <value name="TEXT">
+          <shadow type="text">
+            <field name="TEXT">abc</field>
+          </shadow>
+        </value>
+      </block>
+      <block type="text_prompt_ext">
+        <value name="TEXT">
+          <shadow type="text">
+            <field name="TEXT">abc</field>
+          </shadow>
+        </value>
+      </block>
+    </category>
+    <category name="清單" colour="%{BKY_LISTS_HUE}">
+      <block type="lists_create_with">
+        <mutation items="0"></mutation>
+      </block>
+      <block type="lists_create_with"></block>
+      <block type="lists_repeat">
+        <value name="NUM">
+          <shadow type="math_number">
+            <field name="NUM">5</field>
+          </shadow>
+        </value>
+      </block>
+      <block type="lists_length"></block>
+      <block type="lists_isEmpty"></block>
+      <block type="lists_indexOf"></block>
+      <block type="lists_getIndex"></block>
+      <block type="lists_setIndex"></block>
+      <block type="lists_getSublist"></block>
+      <block type="lists_split">
+        <value name="DELIM">
+          <shadow type="text">
+            <field name="TEXT">,</field>
+          </shadow>
+        </value>
+      </block>
+      <block type="lists_sort"></block>
+    </category>
+    <sep></sep>
+    <category name="變數" colour="%{BKY_VARIABLES_HUE}" custom="VARIABLE"></category>
+    <category name="函式" colour="%{BKY_PROCEDURES_HUE}" custom="PROCEDURE"></category>
+  </xml>
+
+  <!-- 自訂輸入輸出案例管理彈窗 -->
+  <div id="customTestModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.45); z-index: 9999; align-items: center; justify-content: center;">
+    <div style="background: #fff; width: 620px; max-width: 92%; border-radius: 8px; padding: 20px 24px; box-shadow: 0 6px 24px rgba(0,0,0,0.25); font-family: sans-serif;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #4C97FF; padding-bottom: 12px; margin-bottom: 16px;">
+        <span style="font-size: 18px; font-weight: bold; color: #333;">自訂輸入輸出案例管理</span>
+        <button id="closeTestModalBtn" style="background: #eee; border: 1px solid #ccc; border-radius: 4px; padding: 4px 12px; cursor: pointer; font-size: 14px;">✕ 關閉</button>
+      </div>
+      <div id="testCasesContainer" style="max-height: 320px; overflow-y: auto; margin-bottom: 16px;">
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid #eee; padding-top: 14px;">
+        <button id="addMoreCaseBtn" style="background: #40BF4A; color: #fff; border: none; border-radius: 4px; padding: 8px 16px; cursor: pointer; font-size: 14px; font-weight: bold;">➕ 再新增一筆</button>
+        <button id="modalRunTestBtn" style="background: #2196F3; color: #fff; border: none; border-radius: 4px; padding: 8px 16px; cursor: pointer; font-size: 14px; font-weight: bold;">🧪 執行測試</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="code.js"></script>
+  <script src="problems.js"></script>
+</body>
+</html>
