@@ -724,11 +724,11 @@ Code.runAllCustomTests = function() {
     var statusText = isPass ? '✓ 正確' : '✗ 錯誤';
     var logText = errorMsg ? errorMsg : (_scratchOutputs.length > 0 ? actualOut : '(無紀錄)');
 
-    reportLines.push('案例 #' + (idx + 1) + ': ' + statusText);
-    reportLines.push('  輸入: ' + JSON.stringify(tc.input));
-    reportLines.push('  輸出: ' + JSON.stringify(actualOut));
-    reportLines.push('  預期: ' + JSON.stringify(expectedOut));
-    reportLines.push('  訊息: ' + logText + '\n');
+reportLines.push('案例 #' + (idx + 1) + ': ' + statusText);
+  reportLines.push('  輸入:\n' + tc.input);
+  reportLines.push('  輸出:\n' + actualOut);
+  reportLines.push('  預期:\n' + expectedOut);
+  reportLines.push('  訊息: ' + logText + '\n');
   });
 
   reportLines.push('測試完成：通過 ' + passCount + ' / ' + totalCount + ' 個測試。');
