@@ -8,51 +8,51 @@
 var Code = {};
 
 Code.LANGUAGE_NAME = {
-  'ar': 'العربية',
-  'be-tarask': 'Taraškievica',
+  'ar': '塈?媢堭堥?堜',
+  'be-tarask': 'Tara禳kievica',
   'br': 'Brezhoneg',
-  'ca': 'Català',
-  'cs': 'Česky',
+  'ca': 'Catal?',
+  'cs': '?esky',
   'da': 'Dansk',
   'de': 'Deutsch',
-  'el': 'Ελληνικά',
+  'el': '?弇弇庢彖庣庥峎',
   'en': 'English',
-  'es': 'Español',
+  'es': 'Espa簽ol',
   'et': 'Eesti',
-  'fa': 'فارسی',
-  'fr': 'Français',
-  'he': 'עברית',
+  'fa': '?塈堭堻?',
+  'fr': 'Fran癟ais',
+  'he': '蛁?蚳?蛌',
   'hr': 'Hrvatski',
   'hrx': 'Hunsrik',
   'hu': 'Magyar',
   'ia': 'Interlingua',
-  'is': 'Íslenska',
+  'is': '?slenska',
   'it': 'Italiano',
-  'ja': '日本語',
+  'ja': '?交隤?,
   'kab': 'Kabyle',
-  'ko': '한국어',
-  'mk': 'Македонски',
+  'ko': '?筏??,
+  'mk': '?訄郕迮迡郋郇?郕邽',
   'ms': 'Bahasa Melayu',
-  'nb': 'Norsk Bokmål',
+  'nb': 'Norsk Bokm疇l',
   'nl': 'Nederlands, Vlaams',
-  'oc': 'Lenga d\'òc',
+  'oc': 'Lenga d\'簷c',
   'pl': 'Polski',
-  'pms': 'Piemontèis',
-  'pt-br': 'Português Brasileiro',
-  'ro': 'Română',
-  'ru': 'Русский',
+  'pms': 'Piemont癡is',
+  'pt-br': 'Portugu礙s Brasileiro',
+  'ro': 'Rom璽n?',
+  'ru': '????郕邽邿',
   'sc': 'Sardu',
-  'sk': 'Slovenčina',
-  'sr': 'Српски',
+  'sk': 'Sloven?ina',
+  'sr': '苤?郈?郕邽',
   'sv': 'Svenska',
-  'ta': 'தமிழ்',
-  'th': 'ภาษาไทย',
+  'ta': '鉈戈悅鉈賴捎鉒?,
+  'th': '鉊葡鉊拈葡鉆?鉊?,
   'tlh': 'tlhIngan Hol',
-  'tr': 'Türkçe',
-  'uk': 'Українська',
-  'vi': 'Tiếng Việt',
-  'zh-hans': '简体中文',
-  'zh-hant': '正體中文'
+  'tr': 'T羹rk癟e',
+  'uk': '苺郕?訄?郇??郕訄',
+  'vi': 'Ti廕積g Vi廙',
+  'zh-hans': '蝞雿葉??,
+  'zh-hant': '甇??銝剜?'
 };
 
 Code.LANGUAGE_RTL = ['ar', 'fa', 'he', 'lki'];
@@ -295,13 +295,40 @@ Code.checkAllGeneratorFunctionsDefined = function(generator) {
 
 Code.init = function() {
   Code.initLanguage();
-  Blockly.Msg['VARIABLES_SET'] = '將 %1 設為 %2';
-  Blockly.Msg['VARIABLES_CHANGE'] = '將 %1 的值加 %2';
-  Blockly.Msg['MATH_CHANGE'] = '將 %1 的值加 %2';
-  Blockly.Msg['TEXT_LENGTH_TITLE'] = '%1 的長度';
-  Blockly.Msg['TEXT_CHARAT_FROM_START'] = '取得第#個字母';
-  Blockly.Msg['TEXT_GET_SUBSTRING_START_FROM_START'] = '取得子字串從第#個字母';
-  Blockly.Msg['TEXT_GET_SUBSTRING_END_FROM_START'] = '到 字元 #';
+  Blockly.Msg['VARIABLES_SET'] = '撠?%1 閮剔 %2';
+  Blockly.Msg['VARIABLES_CHANGE'] = '撠?%1 ?澆???%2';
+  Blockly.Msg['MATH_CHANGE'] = '撠?%1 ?澆???%2';
+  Blockly.Msg['MATH_CHANGE_TITLE'] = '撠?%1 ?澆???%2';
+  Blockly.Msg['TEXT_LENGTH_TITLE'] = '%1 ?摨?;
+  Blockly.Msg['TEXT_CHARAT_FROM_START'] = '??蝚???瘥?;
+  Blockly.Msg['TEXT_GET_SUBSTRING_START_FROM_START'] = '??摮?銝脣?蝚???瘥?;
+  Blockly.Msg['TEXT_GET_SUBSTRING_END_FROM_START'] = '??摮? #';
+
+  // 撘瑕閬? math_change 蝛?＊蝷箸?摮??霈?澆???  if (Blockly.Blocks['math_change']) {
+    Blockly.Blocks['math_change'].init = function() {
+      this.jsonInit({
+        "message0": "撠?%1 ?澆???%2",
+        "args0": [
+          {
+            "type": "field_variable",
+            "name": "VAR",
+            "variable": "%{BKY_MATH_CHANGE_TITLE_ITEM}"
+          },
+          {
+            "type": "input_value",
+            "name": "DELTA",
+            "check": "Number"
+          }
+        ],
+        "previousStatement": null,
+        "nextStatement": null,
+        "style": "variable_blocks",
+        "helpUrl": "%{BKY_MATH_CHANGE_HELPURL}",
+        "tooltip": "%{BKY_MATH_CHANGE_TOOLTIP}",
+        "extensions": ["math_change_tooltip"]
+      });
+    };
+  }
 
   var rtl = Code.isRtl();
   var container = document.getElementById('content_area');
@@ -466,12 +493,11 @@ document.write('<script src="msg/' + Code.LANG + '.js"></script>\n');
 document.write('<script src="https://unpkg.com/blockly@9.3.3/msg/' + Code.LANG + '.js"></script>\n');
 
 // ==========================================
-// 自訂競賽專用積木：詢問並等待、詢問的答案、說出
-// ==========================================
+// ?芾?蝡嗉魚撠蝛嚗岷?蒂蝑??岷??蝑??牧??// ==========================================
 Blockly.defineBlocksWithJsonArray([
   {
     "type": "scratch_ask",
-    "message0": "詢問 %1 並等待",
+    "message0": "閰Ｗ? %1 銝衣?敺?,
     "args0": [
       {
         "type": "input_value",
@@ -481,20 +507,20 @@ Blockly.defineBlocksWithJsonArray([
     "previousStatement": null,
     "nextStatement": null,
     "colour": "#5B80A5",
-    "tooltip": "讀取下一筆測試輸入資料",
+    "tooltip": "霈??銝蝑葫閰西撓?亥???,
     "helpUrl": ""
   },
   {
     "type": "scratch_answer",
-    "message0": "詢問的答案",
+    "message0": "閰Ｗ???獢?,
     "output": "Number",
     "colour": "#5B80A5",
-    "tooltip": "取得最近一次詢問的數字輸入內容（預設為 0）",
+    "tooltip": "???餈?甈∟岷???詨?頛詨?批捆嚗?閮剔 0嚗?,
     "helpUrl": ""
   },
   {
     "type": "scratch_say",
-    "message0": "說出 %1",
+    "message0": "隤芸 %1",
     "args0": [
       {
         "type": "input_value",
@@ -504,7 +530,7 @@ Blockly.defineBlocksWithJsonArray([
     "previousStatement": null,
     "nextStatement": null,
     "colour": "#5BA58C",
-    "tooltip": "輸出結果（用於比對正確答案）",
+    "tooltip": "頛詨蝯?嚗?潭?撠迤蝣箇?獢?",
     "helpUrl": ""
   }
 ]);
@@ -548,12 +574,12 @@ function _scratchAsk(question) {
 function _scratchSay(msg) {
   _scratchOutputs.push(String(msg));
   if (!Array.isArray(_scratchTestInputs)) {
-    window.alert('輸出結果：\n' + msg);
+    window.alert('頛詨蝯?嚗n' + msg);
   }
 }
 
 // ==========================================
-// 開啟檔案與儲存積木檔案功能 (.m5)
+// ??瑼??摮??冽?獢???(.m5)
 // ==========================================
 Code.saveBlocksToFile = function() {
   var xmlDom = Blockly.Xml.workspaceToDom(Code.workspace);
@@ -561,7 +587,7 @@ Code.saveBlocksToFile = function() {
   var blob = new Blob([xmlText], {type: 'application/octet-stream'});
   var url = URL.createObjectURL(blob);
 
-  var filename = window.prompt('請輸入要儲存的檔案名稱：', 'filename');
+  var filename = window.prompt('隢撓?亥??脣???獢?蝔梧?', 'filename');
   if (!filename) {
     return;
   }
@@ -593,7 +619,7 @@ Code.loadBlocksFromFile = function(event) {
       Blockly.Xml.domToWorkspace(xmlDom, Code.workspace);
       Code.tabClick('blocks');
     } catch (err) {
-      window.alert('檔案格式錯誤，無法讀取積木：\n' + err);
+      window.alert('瑼??澆??航炊嚗瘜????剁?\n' + err);
     }
     event.target.value = '';
   };
@@ -617,7 +643,7 @@ window.addEventListener('load', function() {
 });
 
 // ==========================================
-// 自訂輸入輸出案例管理 & 自動批改測試引擎
+// ?芾?頛詨頛詨獢?蝞∠? & ?芸??寞皜祈岫撘?
 // ==========================================
 Code.customTestCases = [
   { input: '', expected: '' }
@@ -632,12 +658,12 @@ Code.renderTestCasesModal = function() {
     row.style.cssText = 'display: flex; align-items: flex-start; gap: 8px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px dashed #ddd;';
 
     var label = document.createElement('span');
-    label.textContent = '案例 #' + (idx + 1) + '：輸入:';
+    label.textContent = '獢? #' + (idx + 1) + '嚗撓??';
     label.style.cssText = 'font-size: 14px; padding-top: 6px; white-space: nowrap; font-weight: bold; color: #444;';
 
     var inputArea = document.createElement('textarea');
     inputArea.rows = 2;
-    inputArea.placeholder = '例如: 10 20\n(多行請直接換行)';
+    inputArea.placeholder = '靘?: 10 20\n(憭?隢?交?銵?';
     inputArea.value = item.input;
     inputArea.style.cssText = 'flex: 1; padding: 5px 8px; border: 1px solid #ccc; border-radius: 4px; font-family: monospace; resize: vertical;';
     inputArea.addEventListener('input', function(e) {
@@ -645,12 +671,12 @@ Code.renderTestCasesModal = function() {
     });
 
     var expLabel = document.createElement('span');
-    expLabel.textContent = '預期輸出:';
+    expLabel.textContent = '??頛詨:';
     expLabel.style.cssText = 'font-size: 14px; padding-top: 6px; white-space: nowrap; font-weight: bold; color: #444;';
 
     var expArea = document.createElement('textarea');
     expArea.rows = 2;
-    expArea.placeholder = '例如: 30';
+    expArea.placeholder = '靘?: 30';
     expArea.value = item.expected;
     expArea.style.cssText = 'flex: 1; padding: 5px 8px; border: 1px solid #ccc; border-radius: 4px; font-family: monospace; resize: vertical;';
     expArea.addEventListener('input', function(e) {
@@ -658,7 +684,7 @@ Code.renderTestCasesModal = function() {
     });
 
     var delBtn = document.createElement('button');
-    delBtn.textContent = '刪除';
+    delBtn.textContent = '?芷';
     delBtn.style.cssText = 'background: #e53935; color: #fff; border: none; border-radius: 4px; padding: 6px 12px; cursor: pointer; margin-top: 2px; white-space: nowrap;';
     delBtn.addEventListener('click', function() {
       if (Code.customTestCases.length > 1) {
@@ -684,7 +710,7 @@ Code.runAllCustomTests = function() {
     modal.style.display = 'none';
   }
 
-  var reportLines = ['=== 自訂測試案例驗證結果 ===\n'];
+  var reportLines = ['=== ?芾?皜祈岫獢?撽?蝯? ===\n'];
   var passCount = 0;
   var totalCount = Code.customTestCases.length;
 
@@ -698,7 +724,7 @@ Code.runAllCustomTests = function() {
     var timeouts = 0;
     var checkTimeout = function() {
       if (timeouts++ > 1000000) {
-        throw '無窮迴圈逾時 (Timeout)';
+        throw '?∠狙餈游??暹? (Timeout)';
       }
     };
 
@@ -721,23 +747,23 @@ Code.runAllCustomTests = function() {
       passCount++;
     }
 
-    var statusText = isPass ? '✓ 正確' : '✗ 錯誤';
-    var logText = errorMsg ? errorMsg : (_scratchOutputs.length > 0 ? actualOut : '(無紀錄)');
+    var statusText = isPass ? '??甇?Ⅱ' : '???航炊';
+    var logText = errorMsg ? errorMsg : (_scratchOutputs.length > 0 ? actualOut : '(?∠???');
 
-reportLines.push('案例 #' + (idx + 1) + ': ' + statusText);
-  reportLines.push('  輸入:\n' + tc.input);
-  reportLines.push('  輸出:\n' + actualOut);
-  reportLines.push('  預期:\n' + expectedOut);
-  reportLines.push('  訊息: ' + logText + '\n');
+reportLines.push('獢? #' + (idx + 1) + ': ' + statusText);
+  reportLines.push('  頛詨:\n' + tc.input);
+  reportLines.push('  頛詨:\n' + actualOut);
+  reportLines.push('  ??:\n' + expectedOut);
+  reportLines.push('  閮: ' + logText + '\n');
   });
 
-  reportLines.push('測試完成：通過 ' + passCount + ' / ' + totalCount + ' 個測試。');
+  reportLines.push('皜祈岫摰?嚗? ' + passCount + ' / ' + totalCount + ' ?葫閰艾?);
 
   var resultWin = window.open('', 'CustomTestResultWin', 'width=560,height=440,menubar=no,toolbar=no,location=no,status=no');
   if (resultWin) {
     resultWin.document.open();
     resultWin.document.write(
-      '<!DOCTYPE html><html><head><meta charset="utf-8"><title>自訂測試結果</title></head>' +
+      '<!DOCTYPE html><html><head><meta charset="utf-8"><title>?芾?皜祈岫蝯?</title></head>' +
       '<body style="font-family: monospace; padding: 18px; background: #fff; color: #222; line-height: 1.6; white-space: pre-wrap;">' +
       reportLines.join('\n').replace(/</g, '&lt;').replace(/>/g, '&gt;') +
       '</body></html>'
@@ -781,27 +807,27 @@ window.addEventListener('load', function() {
     runTestsBtn.addEventListener('click', Code.runAllCustomTests);
   }
 });
+// 蝣箔???Blockly 憭隤頂瑼??亙???嚗撥?嗉????冽?摮?window.addEventListener('load', function() {
+  Blockly.Msg['VARIABLES_SET'] = '撠?%1 閮剔 %2';
+  Blockly.Msg['VARIABLES_CHANGE'] = '撠?%1 ?澆? %2';
+  Blockly.Msg['MATH_CHANGE'] = '撠?%1 ?澆? %2';
+});
 
+window.addEventListener('load', Code.init);
 window.addEventListener('load', Code.init);
 
 // ==========================================
-// 完整九題題庫陣列（第 1 題 ~ 第 9 題）
+// 摰銋?憿澈???嚗洵 1 憿?~ 蝚?9 憿?
 // ==========================================
 Code.problems = {
   '1': {
-    title: '第 1 題：自動販賣機的補貨通知',
-    desc: `學校走廊上有一台受歡迎的自動販賣機。為了確保飲料隨時充足，管理員小華每天會查看 N 個飲料格位的剩餘數量。`,
-    spec: `請你幫小華寫一個程式，計算整台販賣機目前「總共還剩多少瓶飲料」，並且計算有幾個格位「缺貨」(剩餘數量低於 5 瓶)，需要小華去補貨。
-任務一：把所有格位的剩餘量加起來，得到總數。
-任務二：檢查每個格位，如果剩餘量小於 5，則補貨次數加 1。
-
-【輸入格式】
-第 1 筆輸入整數 N，代表飲料格位數量；接下來依序輸入 N 個整數，代表各格位的剩餘數量。
-【輸出格式】
-輸出總剩餘瓶數與需要補貨的格位數。`,
+    title: '蝚?1 憿??芸?鞎抵都璈?鋆疏?',
+    desc: `摮豢韏啣?銝?銝?啣?甇∟???痔鞈???鈭Ⅱ靽ㄡ???頞喉?蝞∠??∪??舀?憭拇??亦? N ?ㄡ?雿??拚??賊??,
+    spec: `隢?撟怠??臬神銝??撘?閮??游鞎抵都璈?蜇?梢??拙?撠憌脫???銝虫?閮??嗾?雿撩鞎具??拚??賊?雿 5 ??嚗?閬??臬鋆疏??隞餃?銝嚗???雿??拚???韏瑚?嚗??啁蜇?詻?隞餃?鈭?瑼Ｘ瘥雿?憒??拚?????5嚗?鋆疏甈⊥??1??
+?撓?交撘?蝚?1 蝑撓?交??N嚗誨銵券ㄡ?雿???乩?靘?摨撓??N ??賂?隞?”?雿??拚??賊????撓?箸撘?頛詨蝮賢擗?貉??閬?鞎函??潔??詻,
     samples: [
-      { input: '5\n10\n2\n8\n3\n20', output: '43\n2', note: '總數 10+2+8+3+20 = 43；小於 5 瓶的有 2、3 共 2 個格位' },
-      { input: '3\n0\n4\n0', output: '4\n3', note: '總數 4；3 個格位皆小於 5 瓶' },
+      { input: '5\n10\n2\n8\n3\n20', output: '43\n2', note: '蝮賣 10+2+8+3+20 = 43嚗???5 ?嗥???2?? ??2 ?雿? },
+      { input: '3\n0\n4\n0', output: '4\n3', note: '蝮賣 4嚗? ?雿?撠 5 ?? },
       { input: '3\n10\n10\n10', output: '30\n0', note: '' },
       { input: '4\n4\n4\n4\n4', output: '16\n4', note: '' },
       { input: '5\n1\n2\n3\n4\n5', output: '15\n4', note: '' },
@@ -809,18 +835,13 @@ Code.problems = {
     ]
   },
   '2': {
-    title: '第 2 題：5 進位解碼',
-    desc: `程式設計社的入社考題是一串神秘代碼。代碼由 A、B、C、D、E 五個字母組成，這其實是一個「5 進位」數字系統：A=0, B=1, C=2, D=3, E=4。`,
-    spec: `例如密碼 B C 代表 5 進位的 12，換算成 10 進位就是 1 × 5 + 2 = 7。請編寫程式將密碼解碼為 10 進位數字。
-權重計算：最右邊位數是 5 的 0 次方 (任何數的 0 次方為 1)，左邊一位是 5 的 1 次方，以此類推。將每個字母轉換為對應數值後，計算總和。
-
-【輸入格式】
-第 1 筆輸入密碼位數 N；接下來依序輸入 N 個大寫字母（A～E）。
-【輸出格式】
-輸出換算後的 10 進位整數。`,
+    title: '蝚?2 憿?5 ?脖?閫?Ⅳ',
+    desc: `蝔?閮剛?蝷曄??亦冗???臭?銝脩?蝘誨蝣潦誨蝣潛 A???? 鈭?瘥????撖行銝?? ?脖??摮頂蝯梧?A=0, B=1, C=2, D=3, E=4?,
+    spec: `靘?撖Ⅳ B C 隞?” 5 ?脖???12嚗?蝞? 10 ?脖?撠望 1 ? 5 + 2 = 7??蝺典神蝔?撠?蝣潸圾蝣潛 10 ?脖??詨???甈?閮?嚗??喲?雿??5 ??0 甈⊥ (隞颱??貊? 0 甈⊥??1)嚗椰??雿 5 ??1 甈⊥嚗誑甇日??具?瘥?瘥??撠??詨澆?嚗?蝞蜇??
+?撓?交撘?蝚?1 蝑撓?亙?蝣潔???N嚗銝?靘?頛詨 N ?之撖怠?瘥?A嚚嚗??撓?箸撘?頛詨??敺? 10 ?脖??湔?,
     samples: [
-      { input: '2\nB\nC', output: '7', note: '1×5 + 2 = 7' },
-      { input: '3\nB\nA\nE', output: '29', note: '1×25 + 0×5 + 4 = 29' },
+      { input: '2\nB\nC', output: '7', note: '1?5 + 2 = 7' },
+      { input: '3\nB\nA\nE', output: '29', note: '1?25 + 0?5 + 4 = 29' },
       { input: '1\nA', output: '0', note: '0' },
       { input: '2\nE\nE', output: '24', note: '' },
       { input: '3\nB\nA\nA', output: '25', note: '' },
@@ -828,18 +849,13 @@ Code.problems = {
     ]
   },
   '3': {
-    title: '第 3 題：圖書館的舊書打包',
-    desc: `學校圖書館正在進行舊書義賣，小華負責將舊書裝箱。`,
-    spec: `為了節省箱子，小華決定採用一個策略：先把書按重量「由重到輕」排好。每次拿出一個新箱子時，優先嘗試放入最重的書，箱子剩下的空間如果放得下就放進去，放不下就跳過這本，試下一本較輕的書，直到所有書都檢查過一輪，這個箱子就封箱。接著拿新箱子重複上述步驟，直到所有書都裝完。
-注意：箱子在封箱前要由重到輕，確認已經裝不下任何一本未裝箱的書了。
-
-【輸入格式】
-第 1 筆輸入箱子最大載重上限 W，第 2 筆輸入書本數量 N，接著依序輸入 N 本書的重量。
-【輸出格式】
-輸出總共需要幾個箱子。`,
+    title: '蝚?3 憿??擗函????',
+    desc: `摮豢?擗冽迤?券脰??蝢抵都嚗??航?鞎砍??鋆拳?,
+    spec: `?箔?蝭?拳摮?撠瘙箏??∠銝???伐????豢?????頛?憟賬?甈⊥?箔??蝞勗????芸??岫?曉????賂?蝞勗??拐??征???敺?撠望?脣嚗銝?撠梯歲?嚗岫銝??祈?頛??賂??游???賣炎?仿?銝頛迎??拳摮停撠拳???啁拳摮?銴?餈唳郊撽??游???質?摰?瘜冽?嚗拳摮撠拳???梢??啗?嚗Ⅱ隤歇蝬?銝?隞颱?銝?祆鋆拳?鈭?
+?撓?交撘?蝚?1 蝑撓?亦拳摮?憭扯?????W嚗洵 2 蝑撓?交?祆??N嚗??摨撓??N ?祆?????撓?箸撘?頛詨蝮賢?閬嗾?拳摮,
     samples: [
-      { input: '10\n5\n8\n5\n4\n3\n2', output: '3', note: '箱1裝(8+2)，箱2裝(5+4)，箱3裝(3)，共 3 箱' },
-      { input: '20\n3\n10\n10\n10', output: '2', note: '箱1裝(10+10)，箱2裝(10)，共 2 箱' },
+      { input: '10\n5\n8\n5\n4\n3\n2', output: '3', note: '蝞?鋆?8+2)嚗拳2鋆?5+4)嚗拳3鋆?3)嚗 3 蝞? },
+      { input: '20\n3\n10\n10\n10', output: '2', note: '蝞?鋆?10+10)嚗拳2鋆?10)嚗 2 蝞? },
       { input: '5\n3\n2\n2\n2', output: '2', note: '' },
       { input: '10\n5\n9\n9\n5\n1\n1', output: '3', note: '' },
       { input: '100\n4\n60\n50\n40\n30', output: '2', note: '' },
@@ -847,18 +863,13 @@ Code.problems = {
     ]
   },
   '4': {
-    title: '第 4 題：校車廣播系統熱血指數統計',
-    desc: `快樂國中一年級的戶外教學日終於到了！全班同學搭上了前往遊樂園的校車。然而，去程的高速公路意外地塞車了，同學們一個個開始打哈欠，甚至有人睡著了。
-身為康樂股長的小明，手中掌握著一份班上同學投票選出的「熱門歌曲清單」。這份清單上的每一首歌都有一個對應的「熱血指數」。指數越高，代表這首歌越能讓大家 High 起來（抒情歌的指數可能很低，甚至可能是負的）。`,
-    spec: `校車的廣播系統有一個特殊的限制：一次設定只能連續播放 K 首歌曲。小明需要從這份歌單中，挑選出連續的 K 首歌，使得這段時間內的「熱血指數總和」達到最高。請你寫一個程式幫助小明，在給定的歌單順序中，找出那一段連續 K 首歌的熱血總和最大是多少。
-
-【輸入格式】
-第 1 筆輸入連續播放歌曲數 K，第 2 筆輸入歌單總歌曲數 N，接著依序輸入 N 首歌的熱血指數。
-【輸出格式】
-輸出連續 K 首歌的最大熱血指數總和。`,
+    title: '蝚?4 憿??∟?撱?蝟餌絞?梯??蝯梯?',
+    desc: `敹急??葉銝撟渡??憭?摮豢蝯?唬?嚗?剖?摮豢銝????????∟?????餌????頝舀?憭憛?鈭??飛????憪???嚗??單?鈭箇????頨怎摨瑟??⊿?????葉???隞賜銝?摮豢?蟡券?箇???甇皜?遢皜銝?瘥?擐??賣?銝?????銵????貉?擃?隞?”??甇??質?憭批振 High 韏瑚?嚗??????詨?賢?雿???航?航????,
+    spec: `?∟??誨?剔頂蝯望?銝?畾??嚗?甈∟身摰?賡???剜 K 擐??脯???閬??遢甇銝哨???粹????K 擐?嚗蝙敺挾???抒??銵?蝮賢????唳?擃?雿神銝??撘鼠?拙????函策摰?甇??銝哨??曉???畾菟?? K 擐??銵蝮賢??憭扳憭???
+?撓?交撘?蝚?1 蝑撓?仿???剜甇??K嚗洵 2 蝑撓?交??桃蜇甇??N嚗??摨撓??N 擐??銵????撓?箸撘?頛詨??? K 擐???憭抒銵?蝮賢??,
     samples: [
-      { input: '3\n5\n10\n20\n30\n10\n50', output: '90', note: '最後三首 30+10+50 = 90 為最大' },
-      { input: '2\n4\n5\n100\n100\n5', output: '200', note: '中間兩首 100+100 = 200 為最大' },
+      { input: '3\n5\n10\n20\n30\n10\n50', output: '90', note: '?敺?擐?30+10+50 = 90 ?箸?憭? },
+      { input: '2\n4\n5\n100\n100\n5', output: '200', note: '銝剝??拚? 100+100 = 200 ?箸?憭? },
       { input: '2\n4\n1\n2\n3\n4', output: '7', note: '' },
       { input: '3\n5\n5\n5\n5\n5\n5', output: '15', note: '' },
       { input: '2\n5\n100\n10\n10\n10\n100', output: '110', note: '' },
@@ -866,16 +877,12 @@ Code.problems = {
     ]
   },
   '5': {
-    title: '第 5 題：大風吹搶位子',
-    desc: `隔宿露營的晚會高潮，班聯會設計了一個刺激的「電子傳球大風吹」遊戲。全班 N 位同學圍繞營火坐成一圈，每個人身上都有一個原本的號碼牌（從 1 號到 N 號）。遊戲開始時，一顆發光的電子球從 1 號同學手中開始順時針傳遞。`,
-    spec: `這顆電子球設定為傳遞 M 次爆炸：從目前拿球的人開始算第 1 次，傳給下一位算第 2 次...一直數到第 M 個人，持有球的那個人就被淘汰，必須立刻離開圓圈。被淘汰的人離開後，圓圈會縮小，球交給下一位還在圈子裡的同學，重新開始從 1 數到 M。遊戲持續進行，直到圓圈只剩下最後一位同學。請設計一個程式，算出最後留下的那位同學原本的號碼是多少。
-
-【輸入格式】
-第 1 筆輸入總人數 N，第 2 筆輸入淘汰報數 M。
-【輸出格式】
-輸出最後留下來的同學原本的號碼。`,
+    title: '蝚?5 憿?憭折◢?寞雿?',
+    desc: `?挪?脩?????瞏殷??剛?身閮?銝?瞈?摮?之憸典???脯??N 雿?摮詨?蝜??怠?????瘥犖頨思??賣?銝???祉??Ⅳ??敺?1 ? N ?????脤?憪?嚗?憿???餃??? 1 ??摮豢?銝剝?憪????喲??,
+    spec: `???餃??身摰?喲? M 甈∠??賂?敺???鈭粹?憪?蝚?1 甈∴??喟策銝?雿?蝚?2 甈?..銝?湔?啁洵 M ?犖嚗?????犖撠梯◤瘛掠嚗????駁???◤瘛掠?犖?ａ?敺????葬撠??漱蝯虫?銝雿??典?摮ㄐ??摮賂????敺?1 ?詨 M???脫?蝥脰?嚗?啣???拐??敺?雿?摮詻?閮剛?銝??撘?蝞?敺?銝?????飛???蝣潭憭???
+?撓?交撘?蝚?1 蝑撓?亦蜇鈭箸 N嚗洵 2 蝑撓?交?瘙啣??M???撓?箸撘?頛詨?敺?銝???摮詨??祉??Ⅳ?,
     samples: [
-      { input: '5\n2', output: '3', note: '從1號開始依次淘汰 2、4、1、5 號，最後贏家是 3 號' },
+      { input: '5\n2', output: '3', note: '敺???憪?甈⊥?瘙?2?????? ???敺?摰嗆 3 ?? },
       { input: '4\n1', output: '4', note: '' },
       { input: '3\n1', output: '3', note: '' },
       { input: '4\n2', output: '1', note: '' },
@@ -884,23 +891,13 @@ Code.problems = {
     ]
   },
   '6': {
-    title: '第 6 題：園遊會攤位熱度分析',
-    desc: `園遊會地圖由「路口」和「走道」組成。學生會想知道哪個路口連接了最多條走道（最熱門交會點），以便安排引導人員。`,
-    spec: `1. 給定路口數 N 與走道數 E。
-2. 統計每個路口連接的走道數量。
-3. 輸出連接數最多的路口編號（若數量相同，輸出編號較小的）。
-
-【輸入格式】
-• 第 1 筆：整數 N（路口數）。
-• 第 2 筆：整數 E（走道數）。
-• 接下來 E 筆：代表每條走道的一端（起點列表）。
-• 再接下來 E 筆：代表每條走道的另一端（終點列表）。
-（起點第 i 個數字與終點第 i 個數字代表一條連接的走道。例如：起點為 1 2 3，終點為 2 3 4，代表連接為 1-2、2-3、3-4）
-【輸出格式】
-輸出一個整數（最熱門路口編號）。`,
+    title: '蝚?6 憿????雿摨血???,
+    desc: `?????楝????粥???飛???喟??楝???鈭?憭?韏圈?嚗??梢?鈭斗?暺?嚗誑靘踹???撠犖?～,
+    spec: `1. 蝯血?頝臬??N ?粥? E??2. 蝯梯?瘥楝????粥???3. 頛詨???豢?憭?頝臬蝺刻?嚗?賊??詨?嚗撓?箇楊??撠?嚗?
+?撓?交撘???蝚?1 蝑??湔 N嚗楝??嚗???蝚?2 蝑??湔 E嚗粥?嚗????乩?靘?E 蝑?隞?”瘥?韏圈???蝡荔?韏琿??”嚗????銝? E 蝑?隞?”瘥?韏圈??銝蝡荔?蝯??”嚗?嚗絲暺洵 i ?摮?蝯?蝚?i ?摮誨銵其?璇??粥??憒?韏琿???1 2 3嚗?暺 2 3 4嚗誨銵券???1-2??-3??-4嚗??撓?箸撘?頛詨銝??賂???梢?頝臬蝺刻?嚗,
     samples: [
-      { input: '3\n2\n1\n1\n2\n3', output: '1', note: '走道為 1-2、1-3，路口 1 連接 2 條為最多' },
-      { input: '4\n3\n1\n2\n3\n2\n3\n4', output: '2', note: '路口 2 與 3 各連接 2 條，編號較小為 2' },
+      { input: '3\n2\n1\n1\n2\n3', output: '1', note: '韏圈???1-2??-3嚗楝??1 ?? 2 璇?憭? },
+      { input: '4\n3\n1\n2\n3\n2\n3\n4', output: '2', note: '頝臬 2 ??3 ?? 2 璇?蝺刻?頛???2' },
       { input: '3\n2\n1\n2\n2\n3', output: '2', note: '' },
       { input: '4\n3\n1\n1\n1\n2\n3\n4', output: '1', note: '' },
       { input: '5\n4\n1\n2\n3\n4\n2\n3\n4\n5', output: '2', note: '' },
@@ -908,18 +905,13 @@ Code.problems = {
     ]
   },
   '7': {
-    title: '第 7 題：園遊會尋找幸運抽獎號',
-    desc: `園遊會中最熱門的攤位是「幸運跳格子」挑戰賽。地上畫了一排共有 N 格的格子（編號從 1 到 N）。參賽者從起點（第 0 格）出發，每次跳躍只能選擇「跳 1 格」或「跳 2 格」。`,
-    spec: `例如：要跳到第 3 格，可以有三種跳法：(1, 1, 1)、(1, 2)、(2, 1)。
-學生會長想知道，如果要剛好停在第 N 格領取大獎，總共有多少種不同的跳法組合？若剛好停在第 N 格可能的走法數為 F(N) 種，我們可觀察到：
-F(1) = 1 , F(2) = 2 , F(3) = F(2) + F(1) = 3 , F(4) = F(3) + F(2) = 5 , ...
+    title: '蝚?7 憿??????曉兢???',
+    desc: `???葉??梢??雿?兢?歲?澆????啗魚?銝鈭????N ?潛??澆?嚗楊?? 1 ??N嚗?鞈質?韏琿?嚗洵 0 ?潘??箇嚗?甈∟歲頨?賡?歲 1 ?潦??歲 2 ?潦,
+    spec: `靘?嚗?頝喳蝚?3 ?潘??臭誑??蝔株歲瘜?(1, 1, 1)??1, 2)??2, 1)??摮貊???喟??憒?閬?憟賢??函洵 N ?潮??之??蝮賢??撠車銝??歲瘜????亙?憟賢??函洵 N ?澆?賜?韏唳??貊 F(N) 蝔殷??閫撖嚗?F(1) = 1 , F(2) = 2 , F(3) = F(2) + F(1) = 3 , F(4) = F(3) + F(2) = 5 , ...
 
-【輸入格式】
-一個整數 N，代表目標格子。
-【輸出格式】
-輸出一個整數，代表到達第 N 格的總跳法數。`,
+?撓?交撘?銝???N嚗誨銵函璅摮??撓?箸撘?頛詨銝??賂?隞?”?圈?蝚?N ?潛?蝮質歲瘜?,
     samples: [
-      { input: '3', output: '3', note: '(1,1,1)、(1,2)、(2,1) 共 3 種' },
+      { input: '3', output: '3', note: '(1,1,1)??1,2)??2,1) ??3 蝔? },
       { input: '4', output: '5', note: '' },
       { input: '1', output: '1', note: '' },
       { input: '5', output: '8', note: '' },
@@ -928,20 +920,14 @@ F(1) = 1 , F(2) = 2 , F(3) = F(2) + F(1) = 3 , F(4) = F(3) + F(2) = 5 , ...
     ]
   },
   '8': {
-    title: '第 8 題：園遊會人潮高峰期',
-    desc: `一年一度的校慶園遊會順利落幕了！學生會決定用數據來說話。他們在校門口和各個攤位區安裝了「人流感測器」，感測器每隔一段時間就會記錄一次「人潮淨流量」：
-如果是正數 (例如 +50)：代表進來的人比出去的人多，人潮正在累積。
-如果是負數 (例如 -30)：代表離開的人比進來的人多，人潮正在消散。`,
-    spec: `學生會長小華想要找出一斷連續的時間區間，這段時間內的「淨流量總和」是最大的。請注意，如果所有可能的區間總和都是負數，請直接輸出 0。
-
-【輸入格式】
-• 第 1 筆：一個整數 N，代表總共記錄了 N 筆時段的數據。
-• 接下來 N 筆：依序代表第 1 個時段到第 N 個時段的人潮淨流量（有正有負）。
-【輸出格式】
-輸出一個整數（最大和）；如果所有可能的區間總和都是負數，請輸出 0。`,
+    title: '蝚?8 憿????犖瞏桅?撜唳?',
+    desc: `銝撟港?摨衣??⊥?????抵撟?嚗飛??瘙箏??冽??隤芾店????⊿?????雿?摰?鈭犖瘚?皜砍???葫?冽???畾菜??停????甈～犖瞏格楊瘚???
+憒??舀迤??(靘? +50)嚗誨銵券脖??犖瘥?餌?鈭箏?嚗犖瞏格迤?函敞蝛?憒??航???(靘? -30)嚗誨銵券??鈭箸??脖??犖憭?鈭箸蔭甇?瘨?,
+    spec: `摮貊??撠?唾??曉銝?琿?????????挾???抒??楊瘚?蝮賢???憭抒???瘜冽?嚗?????賜???蜇??航??賂?隢?亥撓??0??
+?撓?交撘???蝚?1 蝑?銝???N嚗誨銵函蜇?梯??? N 蝑?畾萇??豢??????乩?靘?N 蝑?靘?隞?”蝚?1 ??畾萄蝚?N ??畾萇?鈭箸蔭瘛冽????迤??嚗??撓?箸撘?頛詨銝??賂??憭批?嚗?憒????賜???蜇??航??賂?隢撓??0?,
     samples: [
-      { input: '3\n-1\n2\n-1', output: '2', note: '取第 2 時段 2 為最大' },
-      { input: '4\n-5\n-2\n-9\n-1', output: '0', note: '全為負數，輸出 0' },
+      { input: '3\n-1\n2\n-1', output: '2', note: '?洵 2 ?挾 2 ?箸?憭? },
+      { input: '4\n-5\n-2\n-9\n-1', output: '0', note: '?函鞎嚗撓??0' },
       { input: '3\n1\n2\n3', output: '6', note: '' },
       { input: '4\n-1\n-2\n-3\n-4', output: '0', note: '' },
       { input: '5\n2\n-1\n2\n-1\n2', output: '4', note: '' },
@@ -949,20 +935,13 @@ F(1) = 1 , F(2) = 2 , F(3) = F(2) + F(1) = 3 , F(4) = F(3) + F(2) = 5 , ...
     ]
   },
   '9': {
-    title: '第 9 題：園遊會場地復原大作戰',
-    desc: `熱鬧的園遊會終於圓滿落幕了！現在是最後的場地復原時間。操場的跑道旁整齊地排列著 N 堆分類好的垃圾包。為了避免混亂，每位志工必須負責清理「連續」的幾堆垃圾，不能跳著拿（例如：小明不能拿了第 1 堆又跑去拿第 3 堆，他必須拿第 1、2、3 堆這樣連續的一段）。`,
-    spec: `你是衛生組長，你有 M 位志工可以調度。你的目標是：「讓工作量最重的那位志工，搬運的重量越輕越好」。
-換句話說，你要把這一列垃圾切成 M 段，分配給 M 個人，請你計算出在最完美的分配策略下，那個「搬最多重量的人」，他最少只需要搬多少公斤？
-
-【輸入格式】
-• 第 1 筆：整數 M（志工人數）。
-• 第 2 筆：整數 N（垃圾堆數）。
-• 接下來 N 筆：N 個整數（各堆垃圾重量）。
-【輸出格式】
-輸出一個整數（最小化的最大工作量）。`,
+    title: '蝚?9 憿?????啣儔?之雿',
+    desc: `?梢洹????蝯?遛?賢?鈭??曉?舀?敺??游敺拙??????渡?頝??朣????N ??憿末???曉??鈭?毽鈭?瘥?敹極敹?鞎痊皜??????撟曉??嚗??質歲?嚗?憒?撠?銝?蹂?蝚?1 ??頝?輻洵 3 ??隞??蝚?1???? ?見?????畾蛛??,
+    spec: `雿銵?蝯嚗???M 雿?撌亙隞亥矽摨艾??璅嚗?撌乩????????敹極嚗????頞?頞末???閰梯牧嚗?閬??????曉???M 畾蛛???蝯?M ?犖嚗?雿?蝞?冽?摰??????乩?嚗??憭???鈭箝?隞?撠?閬憭??祆嚗?
+?撓?交撘???蝚?1 蝑??湔 M嚗?撌乩犖?賂?????蝚?2 蝑??湔 N嚗??曉??賂??????乩?靘?N 蝑?N ??賂??????嚗??撓?箸撘?頛詨銝??賂??撠???憭批極雿?嚗,
     samples: [
-      { input: '2\n5\n2\n4\n3\n6\n5', output: '11', note: '切成 (2,4,3)=9 與 (6,5)=11，最大工作量最小為 11' },
-      { input: '3\n3\n10\n20\n30', output: '30', note: '每人各搬 1 堆，最大為 30' },
+      { input: '2\n5\n2\n4\n3\n6\n5', output: '11', note: '?? (2,4,3)=9 ??(6,5)=11嚗?憭批極雿??撠 11' },
+      { input: '3\n3\n10\n20\n30', output: '30', note: '瘥犖? 1 ???憭抒 30' },
       { input: '2\n3\n1\n1\n1', output: '2', note: '' },
       { input: '3\n3\n10\n20\n30', output: '30', note: '' },
       { input: '2\n4\n10\n20\n30\n40', output: '60', note: '' },
@@ -971,7 +950,7 @@ F(1) = 1 , F(2) = 2 , F(3) = F(2) + F(1) = 3 , F(4) = F(3) + F(2) = 5 , ...
   }
 };
 
-// 根據網址參數 ?value=1~9 渲染右側單一題目面板
+// ?寞?蝬脣?? ?value=1~9 皜脫??喳?桐?憿?Ｘ
 Code.renderProblemPanel = function() {
   var panel = document.getElementById('problem_panel');
   if (!panel) return;
@@ -979,13 +958,13 @@ Code.renderProblemPanel = function() {
   var problemId = Code.getStringParamFromUrl('value', '1');
   var prob = Code.problems[problemId] || Code.problems['1'];
 
-  // 產生第 1 題 ~ 第 9 題快速切換列
+  // ?Ｙ?蝚?1 憿?~ 蝚?9 憿翰????
   var navHtml = '<div style="text-align: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #eee;">';
   for (var i = 1; i <= 9; i++) {
     var activeStyle = (String(i) === String(problemId))
       ? 'background: #1a5fb4; color: #fff; font-weight: bold;'
       : 'background: #f0f0f0; color: #333;';
-    navHtml += '<a href="?value=' + i + '" style="display: inline-block; margin: 2px 3px; padding: 3px 7px; border-radius: 4px; text-decoration: none; font-size: 12px; ' + activeStyle + '">第' + i + '題</a>';
+    navHtml += '<a href="?value=' + i + '" style="display: inline-block; margin: 2px 3px; padding: 3px 7px; border-radius: 4px; text-decoration: none; font-size: 12px; ' + activeStyle + '">蝚? + i + '憿?/a>';
   }
   navHtml += '</div>';
 
@@ -1005,16 +984,16 @@ Code.renderProblemPanel = function() {
   panel.innerHTML =
     navHtml +
     '<h2 style="text-align: center; color: #1a5fb4; margin-top: 8px;">' + prob.title + '</h2>' +
-    '<h4 style="text-align: center; margin-bottom: 6px;">問題描述</h4>' +
+    '<h4 style="text-align: center; margin-bottom: 6px;">???膩</h4>' +
     '<p style="font-size: 14px; margin-top: 0; white-space: pre-line;">' + prob.desc + '</p>' +
-    '<h4 style="text-align: center; margin-bottom: 6px;">題目說明</h4>' +
+    '<h4 style="text-align: center; margin-bottom: 6px;">憿隤芣?</h4>' +
     '<p style="font-size: 14px; margin-top: 0; white-space: pre-line;">' + prob.spec + '</p>' +
-    '<h4 style="text-align: center; margin-bottom: 6px;">範例格式</h4>' +
+    '<h4 style="text-align: center; margin-bottom: 6px;">蝭??澆?</h4>' +
     '<table border="1" cellspacing="0" cellpadding="6" width="100%" style="border-collapse: collapse; font-size: 13px; border-color: #333;">' +
       '<tr style="background: #f2f2f2; text-align: left;">' +
-        '<th width="28%">使用者輸入</th>' +
-        '<th width="18%">輸出</th>' +
-        '<th width="54%">範例說明</th>' +
+        '<th width="28%">雿輻?撓??/th>' +
+        '<th width="18%">頛詨</th>' +
+        '<th width="54%">蝭?隤芣?</th>' +
       '</tr>' +
       rowsHtml +
     '</table>';
